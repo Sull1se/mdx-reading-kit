@@ -1,0 +1,158 @@
+/* Import once, or omit this sheet and style the mrk- classes yourself. */
+:where(.mrk-code, .mrk-table, .mrk-toc, .mrk-callout, .mrk-progress) {
+  --mrk-line: color-mix(in srgb, currentColor 18%, transparent);
+  --mrk-tint: color-mix(in srgb, currentColor 5%, transparent);
+  --mrk-primary: var(--mrk-accent, light-dark(#155d58, #82e4cd));
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+.mrk-code,
+.mrk-table,
+.mrk-callout {
+  margin-block: 1.5em;
+  border: 1px solid var(--mrk-line);
+  border-radius: var(--mrk-radius, 0.75rem);
+}
+.mrk-tools {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding: 0.55rem 1rem;
+  border-bottom: 1px solid var(--mrk-line);
+  font:
+    500 0.84rem/1.6 system-ui,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.mrk-tools strong {
+  min-width: 0;
+}
+.mrk-tools button {
+  margin-inline-start: auto;
+  border: 1px solid var(--mrk-line);
+  border-radius: 0.4em;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  padding: 0.2em 0.8em;
+}
+.mrk-tools button:hover {
+  background: var(--mrk-tint);
+}
+.mrk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.mrk-error {
+  display: block;
+  padding: 0.5rem 1rem;
+}
+.mrk-code pre {
+  font: 0.92rem/1.75 var(--mrk-font-mono, ui-monospace, monospace);
+  overflow-x: auto;
+  margin: 0;
+  background: var(--mrk-code-background, var(--mrk-tint));
+  padding: 1.1rem;
+  border-end-start-radius: inherit;
+  border-end-end-radius: inherit;
+  tab-size: 2;
+}
+.mrk-code code {
+  font: inherit;
+}
+.mrk-table {
+  overflow-x: auto;
+}
+.mrk-table table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0;
+  font: inherit;
+  font-size: 0.95em;
+}
+.mrk-table :is(th, td) {
+  padding: 0.55em 1em;
+  text-align: start;
+}
+.mrk-table th {
+  background: var(--mrk-tint);
+}
+.mrk-table tbody tr {
+  border-block-start: 1px solid var(--mrk-line);
+}
+.mrk-callout {
+  --tone: var(--mrk-primary);
+  padding: 1em 1.2em;
+  border-inline-start: 4px solid var(--tone);
+  background: color-mix(in srgb, var(--tone) 6%, transparent);
+}
+.mrk-callout[data-tone='warning'] {
+  --tone: light-dark(#885000, #ffc679);
+}
+.mrk-callout[data-tone='success'] {
+  --tone: light-dark(#206738, #92e5a7);
+}
+.mrk-callout[data-tone='error'] {
+  --tone: light-dark(#ad242d, #ffacb2);
+}
+.mrk-callout > strong {
+  display: block;
+  color: var(--tone);
+  font:
+    650 0.94em/1.6 system-ui,
+    sans-serif;
+}
+.mrk-callout > p {
+  margin-block: 0.4em 0;
+}
+.mrk-toc {
+  font:
+    0.9rem/1.6 system-ui,
+    sans-serif;
+}
+.mrk-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.65em 0;
+}
+.mrk-toc a {
+  display: block;
+  color: inherit;
+  padding-block: 0.35rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  border-inline-start: 2px solid var(--mrk-line);
+}
+.mrk-toc a:hover {
+  text-decoration: underline;
+}
+.mrk-toc a[aria-current] {
+  font-weight: 650;
+  color: var(--mrk-primary);
+  border-color: currentColor;
+}
+.mrk-progress {
+  position: fixed;
+  z-index: var(--mrk-progress-z, 100);
+  pointer-events: none;
+  background: var(--mrk-primary);
+  top: 0;
+  left: 0;
+}
+.mrk-progress[data-position='right'] {
+  left: auto;
+  right: 0;
+}
+.mrk-progress[data-position='bottom'] {
+  top: auto;
+  bottom: 0;
+}
+:where(.mrk-code, .mrk-toc) :focus-visible,
+.mrk-table:focus-visible {
+  outline: 2px solid var(--mrk-primary);
+  outline-offset: 2px;
+}

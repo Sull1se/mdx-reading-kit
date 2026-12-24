@@ -1,0 +1,45 @@
+# A notebook for the tide
+
+At first light, the rocks by the ferry steps are dry. By lunchtime, the water covers the bottom step. A small notebook is enough to track the change.
+
+<h2 id="start">Choose a starting point</h2>
+
+Pick a mark on the pier that you can see from the path. Use the same mark each morning. Here is a pair of entries from an imaginary notebook.
+
+```js
+const notes = [
+  { hour: 7, visibleSteps: 8 },
+  { hour: 12, visibleSteps: 3 },
+]
+const change = notes[1].visibleSteps - notes[0].visibleSteps
+```
+
+<Callout label="Field tip">
+  Write the time next to each sketch. Later, it can be hard to tell two nearly identical mornings
+  apart.
+</Callout>
+
+<h2 id="compare">Compare observations</h2>
+
+The morning count gives us a baseline.
+The afternoon count shows how far the tide has moved.
+
+| Morning   | Early | Noon | Late | Sky    | Wind      |
+| --------- | ----- | ---- | ---- | ------ | --------- |
+| Monday    | 8     | 3    | 6    | Clear  | Westerly  |
+| Tuesday   | 9     | 4    | 5    | Cloudy | Northerly |
+| Wednesday | 9     | 5    | 4    | Clear  | Easterly  |
+
+<h3 id="check">Check the log</h3>
+
+A blank cell means the observer missed a visit. Keep it distinct from a zero, which means the steps were underwater.
+
+<Callout type="warning">
+  These observations are fictional. They are only here to demonstrate the reading components.
+</Callout>
+
+<h2 id="pack">Pack for tomorrow</h2>
+
+- [x] A pencil
+- [x] A pocket notebook
+- [ ] The sketch of the ferry steps
